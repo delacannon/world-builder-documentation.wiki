@@ -138,6 +138,7 @@ EXIT
 ```
 
 You can nest one or more statements, like this:
+
 ```
 IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN 
     IF{CLIFF.ROPE=SCENE@}THEN 
@@ -205,7 +206,7 @@ Also, variable B4# is bad. This is a bug in the program. Don't use it!
 
 To set a variable, do this:
 
-`LET{A1#=1}  `            (Each variable can equal any whole number. One is just an example.)
+`LET{A1#=1}` (Each variable can equal any whole number. One is just an example.)
 
 This can be part of an IF/THEN statement:
 
@@ -228,11 +229,11 @@ There are several other ways to set a variable:
 
 `LET{A1#=A1#+1} `      (This is a counter. You can use this as part of a statement, so that it adds up every time the player does a certain action. Or use it by itself, and it will add a point everytime the player makes any actions in a scene.)
 
-`LET{A1#=A1#-1} `    (Same as above, except it is counting down instead of up.)
+`LET{A1#=A1#-1}`    (Same as above, except it is counting down instead of up.)
 
 `LET{A1#=H4#}`     (You can pass the amount of one variable to another variable.)
 
-`LET{A1#=B1#+B2#} `   (You can set one variable to the sum of two other variables.)
+`LET{A1#=B1#+B2#}`   (You can set one variable to the sum of two other variables.)
 
 `LET{A1#=RANDOM#}`    (You can set a variable to a random number between 1 and 100.)
 
