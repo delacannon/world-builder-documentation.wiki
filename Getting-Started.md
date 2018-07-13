@@ -46,9 +46,11 @@ Almost all the action in a game is handled with code. There are two kinds o fcod
 
 Global code is for things that can happen anywhere in the game, and for "default" responses to standard player commands. For instance, "Search" is a common command. The player should search every scene. In most scenes there will probably be nothing special to find, and the standard response would be written into code like this:
 
-`IF{TEXT$=SEARCH}THEN`   
-    `PRINT{You find nothing of interest.}`   
-`EXIT`  
+```
+IF{TEXT$=SEARCH}THEN
+    PRINT{You find nothing of interest.}
+EXIT
+```
 
 However, it would waste time and space to put this in every scene, so you'd put it in the global code instead. Anytime that the player DOES find something during a search, would be put into the scene code.
 
