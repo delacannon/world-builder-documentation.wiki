@@ -181,7 +181,7 @@ END
 
 But you can't do this:
 
-`IF{TEXT$=SHOOT}AND{PISTOL=PLAYER@}OR{TOMMYGUN=PLAYER@}THEN`
+```IF{TEXT$=SHOOT}AND{PISTOL=PLAYER@}OR{TOMMYGUN=PLAYER@}THEN```
 
 In the several of the examples above, you can see how to display text in the text window. Playing sounds or moving characters or objects are handled similarly:
 
