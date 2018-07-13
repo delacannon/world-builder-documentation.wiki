@@ -85,45 +85,45 @@ For more info on WB programming and adventure game creation, check out my column
 
 **Numeric Variables:**
 
-`LOOP#   (The number of commands the player has given in the current scene)`  
-`RANDOM#   (A random number between 1 and 100)`  
-`VICTORY#   (The number of Characters killed)`  
-`VISITS#   (The number of scenes the player has visited, including repeated visits)` 
+`LOOP#` (The number of commands the player has given in the current scene) 
+`RANDOM#` (A random number between 1 and 100) 
+`VICTORY#` (The number of Characters killed)  
+`VISITS#` (The number of scenes the player has visited, including repeated visits)
 
-`PHYS.ACC.BAS#  (The base physical accuracy of the player)`  
-`PHYS.ACC.CUR#   (The current physical accuracy of the player)`  
-`PHYS.ARM.BAS#   (The base physical armor of the player)`  
-`PHYS.ARM.CUR#   (The current physical armor of the player)`  
-`PHYS.HIT.BAS#   (The base physical hit points of the player)`  
-`PHYS.HIT.CUR#   (The current physical hit points of the player)`   
+`PHYS.ACC.BAS#`  (The base physical accuracy of the player)  
+`PHYS.ACC.CUR#`   (The current physical accuracy of the player) 
+`PHYS.ARM.BAS#`   (The base physical armor of the player)  
+`PHYS.ARM.CUR#`   (The current physical armor of the player)  
+`PHYS.HIT.BAS#`   (The base physical hit points of the player) 
+`PHYS.HIT.CUR#`   (The current physical hit points of the player)   
  
-`PHYS.SPE.BAS#  (The base physical speed of the player)`   
-`PHYS.SPE.CUR#   (The current physical speed of the player)`    
-`PHYS.STR.BAS#   (The base physical strength of the player)`  
-`PHYS.STR.CUR#   (The current physical strength of the player)`  
+`PHYS.SPE.BAS#`  (The base physical speed of the player)  
+`PHYS.SPE.CUR#`   (The current physical speed of the player)
+`PHYS.STR.BAS#`   (The base physical strength of the player) 
+`PHYS.STR.CUR#`   (The current physical strength of the player) 
 
-`SPIR.ACC.BAS#  (The base spiritual accuracy of the player)`  
-`SPIR.ACC.CUR#   (The current spiritual accuracy of the player)`  
-`SPIR.ARM.BAS#   (The base spiritual armor of the player)`  
-`SPIR.ARM.CUR#   (The current spiritual armor of the player)`  
-`SPIR.HIT.BAS#   (The base spiritual hit points of the player)`  
-`SPIR.HIT.CUR#   (The current spiritual hit points of the player)`  
+`SPIR.ACC.BAS#`  (The base spiritual accuracy of the player)  
+`SPIR.ACC.CUR#`   (The current spiritual accuracy of the player)  
+`SPIR.ARM.BAS#`   (The base spiritual armor of the player) 
+`SPIR.ARM.CUR#`   (The current spiritual armor of the player)  
+`SPIR.HIT.BAS#`   (The base spiritual hit points of the player)  
+`SPIR.HIT.CUR#`   (The current spiritual hit points of the player)  
 
-`SPIR.SPE.BAS#  (The base spiritual speed of the player)`  
-`SPIR.SPE.CUR#   (The current spiritual speed of the player)`  
-`SPIR.STR.BAS#   (The base spiritual strength of the player)`  
-`SPIR.STR.CUR#   (The current spiritual strength of the player) `  
+`SPIR.SPE.BAS#`  (The base spiritual speed of the player)  
+`SPIR.SPE.CUR#`   (The current spiritual speed of the player)  
+`SPIR.STR.BAS#`   (The base spiritual strength of the player)  
+`SPIR.STR.CUR#`   (The current spiritual strength of the player)
 
 ***
 
 **World Variables:**
 
-`PLAYER@   (The player character)`   
-`MONSTER@   (The non-player character currently in the scene, if any)`   
-`RANDOMCHR@   (A randomly selected character)    <this is pretty useless`   
-`RANDOMOBJ@   (A randomly selected object)     <this is pretty useless too`   
-`RANDOMSCN@   (A randomly selected scene)   <You can move a player to a random scene this way.`   
-`STORAGE@   (A sort of invisible room where objects and characters are stored when not in use. To make the player die, or end the game, move the player to STORAGE@)`   
+`PLAYER@` (The player character)
+`MONSTER@` (The non-player character currently in the scene, if any)   
+`RANDOMCHR@` (A randomly selected character)    <this is pretty useless
+`RANDOMOBJ@` (A randomly selected object)     <this is pretty useless too
+`RANDOMSCN@` (A randomly selected scene)   <You can move a player to a random scene this way.
+`STORAGE@` (A sort of invisible room where objects and characters are stored when not in use. To make the player die, or end the game, move the player to STORAGE@)   
 
 ***
 
@@ -148,7 +148,7 @@ IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN
 EXIT
 ```
 
-Everytime the player enters a command or mouse click, the program goes through the scene code to see if something must be done. When it encounters a conditional statement that is true, it does whatever is required in that part of the code. Each statement must be followed with either EXIT or END. The word EXIT stops the program right there. The word END means that this particular statement is finished, but allows the program to continue through the rest of the scene code to see if anything else has to be done. After going through the scene code, if it hasn't been stopped by an EXIT, then the program continues on to the Global code, where it checks for any other conditions that must be acted on.
+Every time the player enters a command or mouse click, the program goes through the scene code to see if something must be done. When it encounters a conditional statement that is true, it does whatever is required in that part of the code. Each statement must be followed with either EXIT or END. The word EXIT stops the program right there. The word END means that this particular statement is finished, but allows the program to continue through the rest of the scene code to see if anything else has to be done. After going through the scene code, if it hasn't been stopped by an EXIT, then the program continues on to the Global code, where it checks for any other conditions that must be acted on.
 
 You can use EXIT or END wherever needed, such as this example:
 
@@ -183,10 +183,9 @@ But you can't do this:
 
 `IF{TEXT$=SHOOT}AND{PISTOL=PLAYER@}OR{TOMMYGUN=PLAYER@}THEN`
 
-In the several of the examples above, you can see how to display text in the text window. Playing sounds or moving characters or objects is handled similarly:
+In the several of the examples above, you can see how to display text in the text window. Playing sounds or moving characters or objects are handled similarly:
 
-`SOUND{BOOM.1}`       ("BOOM.1" is just an example. You can enter the name of whatever  
-                                sound you want to play.)
+`SOUND{BOOM.1}` ("BOOM.1" is just an example. You can enter the name of whatever sound you want to play.)
 
 `MOVE{OPENDOOR.1}TO{SCENE@}` 
 
@@ -200,7 +199,7 @@ In the several of the examples above, you can see how to display text in the tex
 
 **User Variables:**
 
-There are 234 User Variables. These are numbers that the programmer can use to keep track of events, etc. They are A1# through A9#, B1# through B9#, etc, continuing through the alphabet. Keep track of which variables you use in your game! If you accidently use the same variable for two different things, it will cause things to go wrong in your game, and it can be a real pain to try to track down this kind of problem. I've included a list of all User Variables that you can print out, to help you keep track of them. Just make a note next to each variable that you use, telling what it was used for, or which scene it was used in.
+There are 234 User Variables. These are numbers that the programmer can use to keep track of events, etc. They are A1# through A9#, B1# through B9#, etc, continuing through the alphabet. Keep track of which variables you use in your game! If you accidentally use the same variable for two different things, it will cause things to go wrong in your game, and it can be a real pain to try to track down this kind of problem. I've included a list of all User Variables that you can print out, to help you keep track of them. Just make a note next to each variable that you use, telling what it was used for, or which scene it was used in.
 
 Also, variable B4# is bad. This is a bug in the program. Don't use it!
 
@@ -227,15 +226,15 @@ not like this:
 
 There are several other ways to set a variable:
 
-`LET{A1#=A1#+1} `      (This is a counter. You can use this as part of a statement, so that it adds up every time the player does a certain action. Or use it by itself, and it will add a point everytime the player makes any actions in a scene.)
+`LET{A1#=A1#+1} ` (This is a counter. You can use this as part of a statement, so that it adds up every time the player does a certain action. Or use it by itself, and it will add a point everytime the player makes any actions in a scene.)
 
-`LET{A1#=A1#-1}`    (Same as above, except it is counting down instead of up.)
+`LET{A1#=A1#-1}` (Same as above, except it is counting down instead of up.)
 
-`LET{A1#=H4#}`     (You can pass the amount of one variable to another variable.)
+`LET{A1#=H4#}` (You can pass the amount of one variable to another variable.)
 
-`LET{A1#=B1#+B2#}`   (You can set one variable to the sum of two other variables.)
+`LET{A1#=B1#+B2#}` (You can set one variable to the sum of two other variables.)
 
-`LET{A1#=RANDOM#}`    (You can set a variable to a random number between 1 and 100.)
+`LET{A1#=RANDOM#}` (You can set a variable to a random number between 1 and 100.)
 
 
 Be sure to read the Syntax Tutorial and Variables Tutorial for more detailed explanations of these subjects!
