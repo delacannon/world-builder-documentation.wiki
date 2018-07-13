@@ -1,4 +1,4 @@
-Originaly written By RayDunakin@aol.com 11/26/95
+Originally written By RayDunakin@aol.com 11/26/95
 
 ***
 
