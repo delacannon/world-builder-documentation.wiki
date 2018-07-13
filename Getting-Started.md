@@ -131,18 +131,21 @@ For more info on WB programming and adventure game creation, check out my column
 
 `IF/THEN` statements allow you to determine what is happening, and what the response will be. Write them like this:
 
-`IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN` 
-    `MOVE{PLAYER@}TO{UPPER ROOM}` 
-`EXIT` 
+```
+IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN
+    MOVE{PLAYER@}TO{UPPER ROOM} 
+EXIT
+```
 
 You can nest one or more statements, like this:
-
-`IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN`  
-    `IF{CLIFF.ROPE=SCENE@}THEN`  
-        `MOVE{PLAYER@}TO{LEDGE}`  
-    `EXIT` 
-    `PRINT{The cliff is too steep to climb.}`  
-`EXIT` 
+```
+IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN 
+    IF{CLIFF.ROPE=SCENE@}THEN 
+        MOVE{PLAYER@}TO{LEDGE}  
+    EXIT 
+    PRINT{The cliff is too steep to climb.} 
+EXIT
+```
 
 Everytime the player enters a command or mouse click, the program goes through the scene code to see if something must be done. When it encounters a conditional statement that is true, it does whatever is required in that part of the code. Each statement must be followed with either EXIT or END. The word EXIT stops the program right there. The word END means that this particular statement is finished, but allows the program to continue through the rest of the scene code to see if anything else has to be done. After going through the scene code, if it hasn't been stopped by an EXIT, then the program continues on to the Global code, where it checks for any other conditions that must be acted on.
 
