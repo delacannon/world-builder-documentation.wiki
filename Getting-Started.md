@@ -151,26 +151,32 @@ Everytime the player enters a command or mouse click, the program goes through t
 
 You can use EXIT or END wherever needed, such as this example:
 
-`IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN`    
-    `IF{SECRET.LADDER=SCENE@}THEN`  
-        `MOVE{PLAYER@}TO{HIDEOUT}` 
-    `EXIT` 
-`END` 
+```
+IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN    
+    IF{SECRET.LADDER=SCENE@}THEN  
+        MOVE{PLAYER@}TO{HIDEOUT} 
+    EXIT
+END
+```
 
 In this case, if the secret ladder hasn't been found when the player tries to go up, then the program passes this statement and goes to the global code. In the global code you'd have a standard response:
 
-`IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN` 
-    `PRINT{You can't go up here.}` 
-`EXIT` 
+```
+IF{TEXT$=UP}OR{TEXT$=CLIMB}THEN 
+    PRINT{You can't go up here.} 
+EXIT
+```
 
 Please note that you can use AND or OR to connect conditions in a statement. But you can't use both AND and OR in the same statement. For example, you can do this:
 
-`IF{TEXT$=SHOOT}AND{PISTOL=PLAYER@}THEN`  
-    `IF{THING.1=SCENE@}OR{THING.2=SCENE@}THEN` 
-        `SOUND{GUNSHOT}` 
-        `PRINT{Your bullets bounce off the creature without harming it!}`  
-    `EXIT` 
-`END` 
+```
+IF{TEXT$=SHOOT}AND{PISTOL=PLAYER@}THEN 
+    IF{THING.1=SCENE@}OR{THING.2=SCENE@}THEN 
+        SOUND{GUNSHOT}
+        PRINT{Your bullets bounce off the creature without harming it!}
+    EXIT 
+END
+```
 
 But you can't do this:
 
@@ -203,10 +209,12 @@ To set a variable, do this:
 
 This can be part of an IF/THEN statement:
 
-`IF{TEXT$=DRINK}THEN` 
-    `LET{W1#=95}` 
-    `PRINT{The water quenches your thirst.}` 
-`EXIT` 
+```
+IF{TEXT$=DRINK}THEN 
+    LET{W1#=95}
+    PRINT{The water quenches your thirst.}
+EXIT 
+```
 
 At the beginning of a game, all User Variables are at less than one, NOT zero. So if you want to know whether the player has taken a certain action, write your code like this:
 
