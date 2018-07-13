@@ -85,10 +85,10 @@ For more info on WB programming and adventure game creation, check out my column
 
 **Numeric Variables:**
 
-`LOOP#` (The number of commands the player has given in the current scene) 
-`RANDOM#` (A random number between 1 and 100) 
-`VICTORY#` (The number of Characters killed)  
-`VISITS#` (The number of scenes the player has visited, including repeated visits)
+`LOOP#`  (The number of commands the player has given in the current scene) 
+`RANDOM#`  (A random number between 1 and 100) 
+`VICTORY#`  (The number of Characters killed)  
+`VISITS#`  (The number of scenes the player has visited, including repeated visits)
 
 `PHYS.ACC.BAS#`  (The base physical accuracy of the player)  
 `PHYS.ACC.CUR#`   (The current physical accuracy of the player) 
