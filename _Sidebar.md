@@ -2,4 +2,4 @@
    - [How to begin](https://github.com/delacannon/world-builder-documentation/wiki/Getting-Started#how-to-begin)
    - [Characters](https://github.com/delacannon/world-builder-documentation/wiki/Getting-Started#characters)
    - [Objects](https://github.com/delacannon/world-builder-documentation/wiki/Getting-Started#objects)
-2. [World Builder Syntax](https://github.com/delacannon/world-builder-documentation/wiki/World Builder Syntax)
+2. [World Builder Syntax](https://github.com/delacannon/world-builder-documentation/wiki/World-Builder-Syntax)
