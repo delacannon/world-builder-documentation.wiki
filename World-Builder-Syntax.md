@@ -132,30 +132,29 @@ In this case, the condition you are looking for is the player entering the comma
 The `PRINT` statement is the simplest of World Builder's code statements. It is what I call an "action statement, since it is what you use to cause something to happen in the game, such as displaying a text message. 
 
 Anything you put in the braces following `PRINT` will be displayed in the text window when the PRINT statement is executed. The text will automatically wrap to fit inside the text window. However, it should be noted that WB has problems with exceptionally long sections of text. For this reason, if you have several sentences to print, you should try to break them up into a couple (or more) individual `PRINT` statements, like this:
-
+```
 PRINT{The trader takes your gold and gives you some information:}
 PRINT{TRADER: "I've heard of this ring you seek. The Old Ones say that it was forged by dwarves in the heart of the great Fire Mountain.}
 PRINT{"Only the rarest, most magical of metals were used in its construction, imbuing it with great power.}
 PRINT{"According to the legends, it can be found beneath the Heart of Stone."}
+```
+In this example, if all of the trader's information was part of one `PRINT` statement, it would be too long and would be displayed with parts of it missing. Exactly when a section of type is too long, I don't know. But if the text is missing anything when you test the game, you'll know what to do.
 
-In this example, if all of the trader's information was part of one PRINT statement, it would be too long, and would be displayed with parts of it missing. Exactly when a section of type is too long, I don't know. But if the text is missing anything when you test the game, you'll know what to do.
+Other types of "action" statements are `MOVE`, `SOUND`, and `LET`. 
 
-Other types of "action" statements are MOVE, SOUND, and LET. 
+`MOVE` is used to move Characters or Objects, whether mobile or immobile, to and from `STORAGE@`, to another scene, or to the player or another Character.
 
-MOVE is used to move Characters or Objects, whether mobile or immobile, to and from STORAGE@, to another scene, or to the player or another Character.
+`SOUND` plays whatever sound it names: `SOUND{GUNSHOT}`
 
-SOUND plays whatever sound it names:    SOUND{GUNSHOT}
-
-LET is used to set a variable. Here are some examples:
-
+`LET` is used to set a variable. Here are some examples:
+```
 LET{A1#=10}
 LET{PHYS.HIT.CUR#=PHYS.HIT.CUR#-40}
 LET{H2#=RANDOM#}
- 
+``` 
+In most cases, these statements are used as part of an IF/THEN conditional statement. You can use any of these "action" statements by itself if you need to. However, unless these things are part of an IF/THEN statement, they will be executed every single time the player enters a command or clicks on an object or character. Usually, this is useful only when you need to update a variable to keep track of the player's moves, health, etc.
 
-In most cases these statements are used as part of an IF/THEN condtional statement. You can use any of these "action" statements by itself if you need to. However, unless these things are part of an IF/THEN statement, they will be executed every single time the player enters a command or clicks on an object or character. Usually this is useful only when you need to update a variable to keep track of the player's moves, health, etc.
-
-Action statements by themselves do not require any kind of closing word. IF/THEN statements must always be closed, with either END or EXIT. 
+Action statements by themselves do not require any kind of closing word. `IF/THEN` statements must always be closed, with either `END` or `EXIT`. 
 
 Nested Statements:
 
