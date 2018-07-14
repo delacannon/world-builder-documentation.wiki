@@ -2,9 +2,9 @@ Now that World Builder has been released to the public domain, I've been flooded
 
 Like any spoken language, WB's programming language has its own syntax. That is a set of grammatical rules about how the code must be written. These rules include constraints on spelling, capitalization, punctuation, and the order in which the words appear in each line of code. World Builder's syntax is simple:
 
-- Commands must be typed in capital letters -- TEXT$, CLICK$, PLAYER@, etc.
-- Commands must be separated from the other items in statement by braces -- {}
-- There can be no space between a command word and a brace -- SOUND{HORN}
+- Commands must be typed in capital letters -- `TEXT$`, `CLICK$`, `PLAYER@`, etc.
+- Commands must be separated from the other items in statement by braces -- `{}`
+- There can be no space between a command word and a brace -- `SOUND{HORN}`
 - Names of scenes, characters objects and sounds must be spelled exactly the way you named them when you created them.
 - Variable names must be in capital letters.
 
