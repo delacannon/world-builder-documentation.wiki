@@ -18,5 +18,4 @@ When there is a syntax error in your code, the program will notify you with the 
 
 Here are some examples of correct and incorrect syntax:
 
-`IF{TABLE.1=SCENE@}THEN`
-
+`IF{TABLE.1=SCENE@}THEN` :white_check_mark:
