@@ -156,17 +156,17 @@ In most cases, these statements are used as part of an IF/THEN conditional state
 
 Action statements by themselves do not require any kind of closing word. `IF/THEN` statements must always be closed, with either `END` or `EXIT`. 
 
-Nested Statements:
+### Nested Statements:
 
 You can "nest" one or more conditional IF/THEN statements inside another one, to test for multiple conditions. When you do this, every IF/THEN statement must close with either END or EXIT. And nested statement who's conditions are not met, is ignored. Here is a simple nested statement example:
-
+```
 IF{TEXT$=SEARCH}THEN
     IF{DARK.1=SCENE@}THEN
         PRINT{It is too dark to find anything.}
     EXIT
     PRINT{There is a hole in the ceiling, leading UP into the attic.}
 EXIT
+```
+In this example, the first statement tests to see if the player has entered "search." If that is true, then the inner statement tests to see if the scene has been blacked out (for instance, if the player needs a flashlight or torch.) An object called "DARK.1" contains a solid black square that covers the entire scene. If "DARK.1" is in the scene, then the inner statement is true, and text is printed telling the player that it is too dark to find anything. This statement closes with `EXIT`, which stops the program right there. No other action will occur until the next time the player enters a command or clicks on something.
 
-In this example, the first statement tests to see if the player has entered "search." If that is true, then the inner statement tests to see if the scene has been blacked out (for instance, if the player needs a flashlight or torch.) An object called "DARK.1" contains a solid black square that covers the entire scene. If "DARK.1" is in the scene, then the inner statement is true, and text is printed telling the player that it is too dark to find anything. This statement closes with EXIT, which stops the program right there. No other action will occur until the next time the player enters a command or clicks on something.
-
- If the "DARK.1" object is NOT in the scene, then the inner statement is false, and is ignored. The rest of the "search" statement can then be printed, which tells the player what he finds when he searches the lighted room. The "search" statement also closes with EXIT in this example, since I don't want anything else to happen after the text is displayed.
+If the "DARK.1" object is NOT in the scene, then the inner statement is false, and is ignored. The rest of the "search" statement can then be printed, which tells the player what he finds when he searches the lighted room. The "search" statement also closes with EXIT in this example, since I don't want anything else to happen after the text is displayed.
