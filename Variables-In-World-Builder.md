@@ -74,31 +74,32 @@ IF{MOOSE=SCENE@}OR{SQUIRREL=SCENE@}THEN
                                                    the statement will be executed.
 ```
 When handling commands, there are two more comparison operators: (==) and (>>). Using a pair of equals signs means that the command must match EXACTLY for the statement to be true. Using a pair of "greater than" signs means the statement is true only if the command does NOT match exactly. Remember, these are used only for text. Here are some examples:
-
+```
 IF{TEXT$==EAT FOOD}THEN
-
+```
+```
 IF{TEXT$>>PASSWORD}THEN
-
+```
 In the first example, the player would have to enter "eat food" exactly like that. Anything else, such as "eat some food" would not register. There are not many ways in which this kind of command structure is useful. 
 
 In the second example, the statement is true if the player enters anything other than "password" exactly that way. This is also something that has limited usefulness.
 
 Anyway, let's get back to user variables. We've seen how a variable can be set to count the times that a player talks to another character, and how that can be used to control the character's replies. What other things are variables good for? Well, let's say you want the player to get "hungry" on a regular basis. At some point in the very beginning of the game, you'd need to set a variable to represent the player's apetite:
-
+```
 LET{H1#=95}
-
+```
 This gives the player a "full stomach" to start with. (It can be any number, not just 95.) From here you need a way of reducing that number as the player moves through the game. This will simulate the player's growing hunger with the passing of time. Since there is no clock in a WB game, the easiest way to simulate this is by subtracting one from the variable everytime the player enters a scene. So in each scene you'd need something like this at the top of the scene code:
-
+```
 IF{LOOP#=0}THEN
     LET{H1#=H1#-1}
 END
-
+```
 With this code, the program will subtract one from the variable H1# when the player enters the scene. Once the player makes any move or command, the loop number increases beyond zero, and the statement is ignored. If the player leaves the scene, then returns, the loop is reset to zero, and one more point is subtracted from H1#. 
 
 Now we have a way of counting down the variable that represents the player's need for food. But how do you put it to use? 
 
 Since the code needed to tell the player when he's hungry is a bit longer, it's best to put it in the global code. At the top of the global code, you'd need something like this:
-
+```
 IF{LOOP#=0}THEN
     IF{H1#<1}THEN
         PRINT{You just died of starvation!}
@@ -108,13 +109,13 @@ IF{LOOP#=0}THEN
         PRINT{You need to eat soon.}
     END
 END
-
+```
 With this code, if the loop number is zero (the player just entered a scene), the program then finds out if variable H1 is less than one. If it is, it means the player has died of starvation. A message is displayed, and the player is moved to STORAGE@, ending the game. Since nothing more should happen, the statement is closed with EXIT.
 
 If variable H1 is not less than one, then the next IF/THEN statement checks to see if the variable is less than 20. If it is any number below 20, a message is printed telling the player to find some food. Since the player is still alive, there's no need to stop there, so the statement closes with END. This allows the program to check the rest of the global code to see if anything else needs to happen.
 
 Now we have a way of notifying the player when his "hunger" points are getting low, and a way to kill him when it reaches zero or less. Next we need a way for him to restore his hunger points by eating. If the player can carry food with him, the "eating" code should be in the Global code. If the player can only eat at a designated location, then you could put the "eat" code in that scene. In either case, here's what the code might look like:
-
+```
 IF{TEXT$=EAT}THEN
     IF{TEXT$=FOOD}THEN
         IF{FOOD=PLAYER@}THEN
@@ -127,7 +128,7 @@ IF{TEXT$=EAT}THEN
      EXIT
      PRINT{Eat what?}
 EXIT
-
+```
 The first statement tests to see if the player has entered the word "eat". It could be just the word eat, or it could be part of an entire sentence. In either case, the statement would be true, and the program goes to the second statement, which tests to see if the word "food" was also entered. If the word "food" was not entered, then both the second and third statements are ignored, and the player is asked to specify what he wants to eat. 
 
 If both words ("eat" and "food"), then the third statement tests to see if the player has the food in his possession. If this is true, then a chewing sound is played, the food is moved to STORAGE@, and the variable representing the player's hunger points is restored. 
@@ -137,7 +138,7 @@ If the player does not have the food, then the third statement is ignored, and a
 (Anytime you have one or more statements within another statement, it is called a nested statement.)
 
 Now let's suppose you want the player to get more than one meal from his supply of food. For this you'd need another variable:
-
+```
 IF{TEXT$=EAT}THEN
     IF{TEXT$=FOOD}THEN
         IF{FOOD=PLAYER@}THEN
@@ -154,21 +155,17 @@ IF{TEXT$=EAT}THEN
      EXIT
      PRINT{Eat what?}
 EXIT
-
+```
 In this case, variable F1 is used to represent the amount of food the player has. Everytime the player eats, the variable is reduced by one. After executing the "eat" code, a fourth IF/THEN statement checks to see if the variable representing the food is less than one. If variable is less than one, then the food is moved to STORAGE@ and a message is displayed telling the player that his food has run out. 
 
 Of course, when the player first gets the food, you'd have to set the variable F1# to a number representing the number of meals he can get from it. And after the food runs out, when he finds more food later (really the same "food" object), you'd have to reset the variable. 
-
----------------------------------------------
 
 In these examples, the variables representing the player's hunger, and the meals in his food supply, are first set, then gradually reduced. This works fine. However, you could easily do it the other way around: Instead of setting the variables and then reducing them, you could just add to the variables each time. In this way, you could skip the initial step of setting the variables. Then instead of killing the player when his hunger goes down to zero, you could kill him when it goes up to 95 (or whatever.) 
 
 And instead of his food running out when the meals number goes down to zero, you could have it run out when the meals number goes up to 3 (or whatever).
 
----------------------------------------------
-
 Here's another way you can use variables. Suppose you want the player to use a computer, but only after a chip has been installed. Use a variable to find out whether or not the player has installed the chip:
-
+```
 IF{TEXT$=USE}THEN
     IF{TEXT$=COMPUTER}THEN
         IF{C1#=1}THEN
@@ -189,31 +186,29 @@ IF{TEXT$=USE}THEN
          PRINT{You don't have the chip.}
      EXIT
 END
-
+```
 The first statement here tests to see if the player has entered the word "use." If he has, then the second statement checks to see if he has also entered the word "computer." If the player has entered both words ("use" and "computer"), then the third statement tests to see if the value of variable C1 is one. If C1# equals one, it means the chip has been installed, and a sound is played, an object that depicts the computer's startup screen is moved to the scene, and a message is printed. 
 
-If variable C1# does not equal one, then the third statement is ignored, and a message is printed telling the player that he doesn't have the chip.
+If variable `C1#` does not equal one, then the third statement is ignored, and a message is printed telling the player that he doesn't have the chip.
 
 If the player did not enter the word "computer," then the second statement is ignored. The program then continues down to the next nested statement, which checks to see if the player has entered the word "chip." If he has, then another statement checks to see if the player has the chip. 
 
 If the player does have the chip, then a sound is played, the chip is moved to STORAGE@, the variable C1# is set to one, and a message is displayed telling the player that the chip has been installed. Now if the player enters the words "use" and "computer", the computer will start up.
 
---------------------------
 You could also have additional statements nested in the scene "use" code, to handle specific things the player might be likely to use, such as circuit that doesn't fit, a tool, a disk, etc.
---------------------------
 
 Notice that if the player enters the word "use", but has not entered "computer" or "chip," then the entire section of code closes with END. You should then have a statement in the global code that provides the default response for anything unusual that the player tries to use:
 
+```
 IF{TEXT$=USE}THEN
     PRINT{That doesn't work.}
 EXIT
-
-----------------------------------------------
+```
 
 Until recently, I was unaware of any simple way to retrieve the number stored in a variable. In my earlier games, I used the following method:
 
 For instance, if you want to find out how much money the player has whenever he types in a dollar sign. Let's say you are using variable M1# to represent the money the player has. As he goes through the game, he spends some and finds some. Adding and subtracting is easy, but finding out the total is a real problem. You can only find the value of the variable like this:
-
+```
 IF{TEXT$=$}THEN
     IF{M1#<1}OR{CASH>PLAYER@}THEN
          PRINT{You don't have any money.}
@@ -232,18 +227,18 @@ IF{TEXT$=$}THEN
     EXIT
 
  (...etc, etc, etc.)
-
+```
 As you can see, this is pretty tedious, and worse yet, it takes up a lot of precious code space. Remember, you only have a limited amount of room for code in each scene, and in the global code. If you want the player's cash to go as high as one hundred, you'd need one hundred IF/THEN statements to find out how much he has!! This is why I've limited the cash in my games to a maximum of $10. The player can only find or earn more money if his cash reserves fall below a certain amount. 
 
-------------
-UPDATE!
-------------
-Shortly after I released version 1.0 of this tutorial, I was informed that there IS a simple way to print the value of a variable. For some reason this information was not in the official World Builder manual. Just use the PRINT feature, and the variable name, like this:
 
+** UPDATE!
+
+Shortly after I released version 1.0 of this tutorial, I was informed that there IS a simple way to print the value of a variable. For some reason, this information was not in the official World Builder manual. Just use the `PRINT` feature, and the variable name, like this:
+```
 PRINT{M1#}
-
+```
 Unfortunately, this too has a slight limitation, since it can only print out the number. To make it part of a sentence, you have to do this:
-
+```
 IF{TEXT$=$}THEN
     IF{M1#<1}OR{CASH>PLAYER@}THEN
          PRINT{You don't have any cash.}
@@ -252,7 +247,7 @@ IF{TEXT$=$}THEN
     PRINT{M1#}
     PRINT{dollars.}
 EXIT
-
+```
 When the player enters a dollar sign, this is what will be printed in the text window:
 
 You have
